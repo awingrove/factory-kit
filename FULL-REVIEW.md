@@ -130,7 +130,8 @@ instrument and cites nothing it surfaced has wasted its evidence budget.
    (slices commit only verify-green), never a claim without the
    transcript anchor.
 5. **Diff-blind audit + blind scoring (committed pipeline).** A committed
-   audit script (`experiments/ste-briefs/audit-session.mjs`) verifies a
+   audit script (stack-orrery:
+   `experiments/ste-briefs/audit-session.mjs`) verifies a
    batch run's session/tool-call evidence, and blind scoring grades runs
    under a frozen rubric in neutral-name workspaces, separated from the
    change's own executor and rewriter. On the STE-brief experiment the

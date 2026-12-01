@@ -25,7 +25,8 @@ environment tuning.
 1. Commit `STATE.md` before dispatch — objective, current state/wave,
    resume instructions, results location.
 2. Dispatch a fresh session on the handoff; it runs the loop and commits
-   RESULTS (or amends `STATE.md` for the next wave).
+   RESULTS (or commits an amended `STATE.md` for the next wave — the
+   handoff is always a commit, never an uncommitted edit).
 3. The lead reads RESULTS, adjudicates, and dispatches the next batch or
    closes the work.
 
