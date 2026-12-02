@@ -39,11 +39,11 @@ plan — executors read both; the spec is binding on every task below.>
 - Sub-steps get their own checkboxes; never bury two verifiable actions in
   one step.
 
-**Style note:** before restyling briefs, read
-`experiments/ste-briefs/REPORT.md` — recommendation: **do not adopt
-controlled-language briefs** (inconclusive under its pre-registered rule;
-the observed quality losses came from brief-contract defects, not prose
-style).
+**Style note:** before restyling briefs, read the STE-brief experiment
+report — `stack-orrery/experiments/ste-briefs/REPORT.md` — recommendation:
+**do not adopt controlled-language briefs** (inconclusive under its
+pre-registered rule; the observed quality losses came from brief-contract
+defects, not prose style).
 
 ## Boundary contracts and counter-examples
 
