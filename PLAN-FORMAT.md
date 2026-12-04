@@ -65,6 +65,15 @@ defect, handled as an authoring and human-review discipline — not a
 mechanical prose checker. Registered as `DL-6` in stack-orrery's defect
 register.
 
+Satisfiability includes observability: every pin named by a brief —
+positive or negative — must be assertable through a surface the same
+brief permits. A counter-example whose only observation surface the brief
+forbids (stack-orrery R3d's "crowd-tick labels survive relabel": the
+brief froze the module, routed truth through a store reader that filters
+hop-0 entries out, and assigned the rendered list to e2e) is the same
+Step-1 brief defect. Registered as `DL-8` in stack-orrery's defect
+register; the DL-8 row names this clause back (reciprocal pairing).
+
 ## Cold-resume & sub-agent dispatch contract
 
 Session context lives in the plan file, not in chat history. Once the human
