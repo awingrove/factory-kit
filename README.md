@@ -47,6 +47,7 @@ These meanings are locked. Changing one is a kit change, not a local one.
 - [CLAIM-LANGUAGE.md](CLAIM-LANGUAGE.md) — CHECKS / PINS / DOCUMENTS for guarantee-comments.
 - [TEST-RULES.md](TEST-RULES.md) — the testing line: no-mock, no-double-200, entry-point coverage, click-through arrival.
 - [AGENT-IDENTITY.md](AGENT-IDENTITY.md) — machine GitHub identity isolation & ruleset runbook.
+- [COCKPIT.md](COCKPIT.md) — the cockpit check: mechanically computed instruments posted beside an agent-authored PR.
 - [FACTORY.md](FACTORY.md) — the process contract: DoD per slice, human gates, executor contract.
 - [DESIGN.md](DESIGN.md) — the design-contract pattern (tokens + component rules), format not content.
 - [examples/](examples/) — worked stubs:
