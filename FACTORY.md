@@ -18,13 +18,30 @@ file; the process itself is here.
   wall-clock hours are meaningless across models and sessions.
 - **Lead planning vs. sub-agent execution.** At project bootstrap (or whenever
   a repo's `AGENTS.md` / `FACTORY.md` does not yet specify them), ask the human
-  which model to use for the lead planning session and which model to use for
-  sub-agent brief execution, and record both in the app's `AGENTS.md` and
-  `FACTORY.md`. Once the design-before-code gate passes and Step 1 (the brief +
+  which tier the lead planning session uses and which tier sub-agent brief
+  execution uses, and record both in the app's `AGENTS.md` and `FACTORY.md`.
+  The model filling each tier is pinned in one place, the app's agent
+  definition, and may be swapped without a rule change or a change to a past
+  ledger entry. Once the design-before-code gate passes and Step 1 (the brief +
   any `DESIGN.md` amendment) is committed, the lead session dispatches a fresh
   sub-agent on the project's configured executor model to execute the remaining
   steps cold from the brief — never implementing the brief inline in the lead
   session.
+
+## Model tiers
+
+| Tier | Strength | Price | When it is used |
+|---|---|---|---|
+| Worker | High | Low or free | Default for executors and leads: cold briefs, routine slices, most reviews |
+| Strong | Higher | Above Worker | When a Worker run stops at the two-attempt or second-rejection stop, a design gate on a new boundary, or a full-review chunk; the human chooses at that stop |
+| Reserved | Highest | High | Only on an explicit human decision, recorded in the brief or under "Decisions needed" |
+
+- A free variant of a Worker model is Worker. Price is read against the
+  pinned Worker model: Worker is at or below its price, Strong is above it,
+  and Reserved is a model the human marks as reserved. An app may write
+  numeric bands in its own `AGENTS.md` if it prefers.
+- [FULL-REVIEW.md](FULL-REVIEW.md)'s capability tiers name roles within a
+  review run; each is filled from one of these model tiers.
 
 ## Process
 

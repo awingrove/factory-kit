@@ -18,7 +18,7 @@ by its metrics guard script.
 | `slice` | required | Declared slice id (or list of slice ids) in `slices.yaml` that this work touched. |
 | `name` | required | Human-readable title of the slice or stage. |
 | `brief` | required | Repo-relative path to the committed plan file in `docs/plans/` (existence-checked). |
-| `agent` | required | Executor class (`cheap` / `frontier` / `human`). |
+| `agent` | required | Executor tier (`worker` / `strong` / `reserved` / `human`), defined in [FACTORY.md](FACTORY.md)'s Model tiers section. `cheap` and `frontier` remain valid for entries recorded before the tier vocabulary. |
 | `human_interventions` | required | Unscheduled stops requiring the human person after the design gate: unprompted corrections, unblocks, or post-review findings found by the person. Scheduled gates (design-before-code, PR merge) do not count; unprompted corrections do (and also log a `DL-\d+` in [DEBT-REGISTER.md](DEBT-REGISTER.md)). **The headline number.** `0` = autonomous of the person after Step 1. |
 | `agent_review_rounds` | required | Review/fix rounds driven by the lead/controller agent session against the sub-agent executor's work. Kept separate from `human_interventions` so controller supervision does not inflate human touch. |
 | `guardrail_failures` | required | Red gate cycles (`verify` / arch / format / lint / unit / e2e failures before green). Loud failures are the guardrails working; a high count signals the brief under-specified a constraint. |
@@ -30,8 +30,6 @@ by its metrics guard script.
 | `tokens_input` / `tokens_output` / `tokens_reasoning` / `tokens_cache_read` | optional | Exact token counts from the executor session export. Cache reads dominate the units; on most providers they price near-noise. |
 | `cost_usd` | optional | Dollar spend reported by the harness for the executor session (`0` on free-tier models is a real measurement, not an omission). |
 | `notes` | optional | Folded prose summary of red cycles, mechanical deviations, or review findings. |
-
-| `tokens_reasoning` / `tokens_cache_read` / `cost_usd` | optional | Session telemetry from the executor's transcript, for us-time accounting. Cache reads dominate the units; on most providers they price near-noise. |
 
 ## Reading the numbers (token drivers)
 
@@ -73,7 +71,9 @@ is more honest than an estimate.
 ## Validator & ratchet expectations
 
 - **Schema & reference check:** CI fails on missing required fields,
-  duplicate `id`, unknown `agent` class, negative or non-integer counters, a
+  duplicate `id`, unknown `agent` tier (accepted values: `worker` / `strong` /
+  `reserved` / `human`; `cheap` / `frontier` remain valid for entries recorded
+  before the tier vocabulary), negative or non-integer counters, a
   `slice` id not declared in `slices.yaml`, or a `brief` path that does not
   exist on disk.
 - **Warn-until-three, hard afterward:** after three entries, shipping a
