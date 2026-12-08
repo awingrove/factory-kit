@@ -65,10 +65,13 @@ human in a browser — agents never run with human credentials.
      deletions, block force pushes.
    - **`build-must-pass`** (target `main`): require status check `build` to
      pass (strict / up-to-date before merge).
-   - An app that adopts the cockpit ([COCKPIT.md](COCKPIT.md)) adds its
-     `cockpit` check to the required checks of `build-must-pass` once
-     calibration is done, and may add its pull-request-body check once
-     that check validates links.
+   - An app that adopts the cockpit ([COCKPIT.md](COCKPIT.md)) first allows
+     the `pull_request_target` trigger in the repository's Actions policy
+     (Settings, Actions, General): public repositories restrict it by
+     default, and until it is allowed the cockpit workflow fails at startup
+     on every run. It then adds its `cockpit` check to the required checks
+     of `build-must-pass` once calibration is done, and may add its
+     pull-request-body check once that check validates links.
 
 ## Verification
 

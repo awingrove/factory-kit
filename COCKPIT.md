@@ -85,6 +85,8 @@ Binding for the app's workflow file:
 11. Sets a job timeout and pins actions to a commit SHA.
 12. Concludes success whenever the job completes; an instrument crash is reported as a distinct "instrument error" in the summary and comment. The only conclusion failure is the evidence-gated exception under Verdict.
 
+One setting sits outside the file: GitHub restricts the `pull_request_target` trigger on public repositories until the repository admin allows it in the Actions policy. Until then the workflow fails at startup on every run, with no job and no comment ([AGENT-IDENTITY.md](AGENT-IDENTITY.md)).
+
 ## What the cockpit cannot see
 
 - Steering given in the lead session's chat — chat is not a brief ([PLAN-FORMAT.md](PLAN-FORMAT.md)).
