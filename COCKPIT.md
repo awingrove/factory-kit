@@ -25,6 +25,7 @@ Four steps for a human reviewing a factory pull request:
 | Gate | Whether the named gate passed on this exact commit | Check-run conclusions for the head SHA | Mechanical |
 | Protected paths | Whether the PR touched rule docs, guards, workflows, the identity plugin, thresholds or the list itself — and whether each is named under "Decisions needed" | Diff of base to head against the base-branch list ([examples/cockpit-paths.yaml](examples/cockpit-paths.yaml)); PR body | Mechanical |
 | Rejections (backstop) | Failed `build` runs on this PR's commits, in order | Check-run history per commit | Mechanical; CI-only |
+| Test churn | Test files added, modified and deleted; assertion lines removed; added skip-or-focus lines; test titles removed | Diff of the test paths | Mechanical counts; the meaning is the human's |
 | Ledger flags | `human_interventions` above 1, `guardrail_failures` of 10 or more, `fix_commits` above 0 | Diff of `slice-metrics.yaml` | Mechanical, on an agent-written file |
 | Review path | 3–5 pointers that resolve; stated estimates that sum correctly | PR body and base file tree | Mechanical |
 | Scope | Files changed but not named in the brief | Brief backticked paths against the diff | Mechanical, heuristic; optional |
