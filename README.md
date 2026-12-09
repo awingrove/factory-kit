@@ -33,6 +33,8 @@ These meanings are locked. Changing one is a kit change, not a local one.
 - **brief** — the unit an executor works from: a committed plan document
   ([PLAN-FORMAT.md](PLAN-FORMAT.md)) that is the single source of truth for
   the work. Chat context is not a brief.
+- **tier** — the strength-and-price class a rule or ledger records in place
+  of a model name, defined in [FACTORY.md](FACTORY.md).
 
 ## The docs
 
