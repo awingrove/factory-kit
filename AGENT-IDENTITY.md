@@ -66,12 +66,13 @@ human in a browser — agents never run with human credentials.
    - **`build-must-pass`** (target `main`): require status check `build` to
      pass (strict / up-to-date before merge).
    - An app that adopts the cockpit ([COCKPIT.md](COCKPIT.md)) first allows
-     the `pull_request_target` trigger in the repository's Actions policy
-     (Settings, Actions, General): public repositories restrict it by
-     default, and until it is allowed the cockpit workflow fails at startup
-     on every run. It then adds its `cockpit` check to the required checks
-     of `build-must-pass` once calibration is done, and may add its
-     pull-request-body check once that check validates links.
+     the `pull_request_target` trigger: in Settings, under Actions, open
+     Policies and create a policy, enforced, whose event rule allows that
+     event for the cockpit workflow file only. Public repositories block
+     the event by default, and until it is allowed the cockpit workflow
+     fails at startup on every run. It then adds its `cockpit` check to the
+     required checks of `build-must-pass` once calibration is done, and may
+     add its pull-request-body check once that check validates links.
 
 ## Verification
 
