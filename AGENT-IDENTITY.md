@@ -27,8 +27,8 @@ human in a browser — agents never run with human credentials.
 4. **Plugin filename (`DL-007`):** The file in `.opencode/plugins/` **must end
    in `.js`, never `.mjs`** — OpenCode's project-plugin loader scans `*.js`
    only and silently ignores `*.mjs`.
-5. **Server-side enforcement:** GitHub repository rulesets (with bypass
-   granted to the human account only) mechanically reject agent attempts to
+5. **Server-side enforcement:** GitHub repository rulesets (no bypass
+   granted to anyone) mechanically reject agent attempts to
    push to `main`, approve PRs, merge PRs without independent human approval,
    force-push, or delete branches.
 
@@ -54,7 +54,9 @@ human in a browser — agents never run with human credentials.
 2. Invite the machine account as a **write collaborator** on the repo and
    accept the invitation from the machine account.
 3. Configure repository **Rulesets** (Settings → Rules → Rulesets,
-   Enforcement: **Active**, Bypass list: **human account only**):
+   Enforcement: **Active**, bypass list: **empty** — nobody, including the
+   human, bypasses a ruleset; in an emergency the repository admin switches
+   the ruleset off in Settings and back on afterwards):
    - **`human-gates-main`** (target `main`): require PR before merging,
      require ≥ 1 approval, dismiss stale approvals on push, require approval
      from someone other than the last pusher, block force pushes, block
@@ -63,6 +65,14 @@ human in a browser — agents never run with human credentials.
      deletions, block force pushes.
    - **`build-must-pass`** (target `main`): require status check `build` to
      pass (strict / up-to-date before merge).
+   - An app that adopts the cockpit ([COCKPIT.md](COCKPIT.md)) first allows
+     the `pull_request_target` trigger: in Settings, under Actions, open
+     Policies and create a policy, enforced, whose event rule allows that
+     event for the cockpit workflow file only. Public repositories block
+     the event by default, and until it is allowed the cockpit workflow
+     fails at startup on every run. It then adds its `cockpit` check to the
+     required checks of `build-must-pass` once calibration is done, and may
+     add its pull-request-body check once that check validates links.
 
 ## Verification
 
