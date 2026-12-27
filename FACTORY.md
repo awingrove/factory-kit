@@ -53,7 +53,8 @@ file; the process itself is here.
 8. **Ship** — push the branch, open the PR, report ready with green
    checks. **The human approves and merges** — server-side rulesets reject
    agent attempts to approve, merge, delete, or force-push
-   ([AGENT-IDENTITY.md](AGENT-IDENTITY.md)). Closing the agent's own PRs is
+   ([AGENT-IDENTITY.md](AGENT-IDENTITY.md) →
+   [opencode-identity runbook](https://github.com/awingrove/opencode-identity/blob/main/docs/agent-identity.md)). Closing the agent's own PRs is
    permitted.
 
 ## Human gates

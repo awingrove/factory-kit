@@ -46,7 +46,7 @@ These meanings are locked. Changing one is a kit change, not a local one.
 - [PR-NOTES.md](PR-NOTES.md) — PR-body shape: decision half on top, record collapsed, review path with time cost, risk map, decisions needed.
 - [CLAIM-LANGUAGE.md](CLAIM-LANGUAGE.md) — CHECKS / PINS / DOCUMENTS for guarantee-comments.
 - [TEST-RULES.md](TEST-RULES.md) — the testing line: no-mock, no-double-200, entry-point coverage, click-through arrival.
-- [AGENT-IDENTITY.md](AGENT-IDENTITY.md) — machine GitHub identity isolation & ruleset runbook.
+- [AGENT-IDENTITY.md](AGENT-IDENTITY.md) — pointer to the machine GitHub identity runbook, now in [opencode-identity](https://github.com/awingrove/opencode-identity/blob/main/docs/agent-identity.md).
 - [FACTORY.md](FACTORY.md) — the process contract: DoD per slice, human gates, executor contract.
 - [DESIGN.md](DESIGN.md) — the design-contract pattern (tokens + component rules), format not content.
 - [examples/](examples/) — worked stubs:
