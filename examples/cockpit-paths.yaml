@@ -1,0 +1,17 @@
+# cockpit-paths.yaml — worked stub (contract: factory-kit COCKPIT.md)
+# The protected-path list for the app's cockpit check. Always read from the
+# base branch, never from the PR being judged. An app names its own settings
+# file and lists it under protected — editing the list is itself protected.
+protected:
+  - "README.md"
+  - "FACTORY.md"
+  - "AGENTS.md"
+  - "scripts/guard-*.mjs"
+  - ".github/**"
+  - ".githooks/**"
+  - ".opencode/**"
+  - ".github/cockpit-paths.yml"
+test_paths:
+  - "tests/**"
+  - "e2e/**"
+human_login: <human-login>

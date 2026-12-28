@@ -195,4 +195,4 @@ skeleton; presence-check of the review-pr body's decision sections; a
 `docs/reviews/` artifact dirs exist and each contains the four classes;
 these sit on `allowlist` entries so meta-rule 7 never blocks review
 artifacts. The kit ships no script (this rule is prose-contract, not
-code; see FACTORY.md Coupling).
+code; see README.md Coupling).

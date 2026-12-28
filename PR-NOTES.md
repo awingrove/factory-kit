@@ -77,7 +77,7 @@ needed" and "Risk map" (a PR description that lacks them fails review
 checklist, not merge); link-validate the pointers (`Review path` files
 exist); kit leaves enforcement local — the rule above is the canonical
 shape and the checklist language, not a shared script (no shared code,
-see FACTORY.md Coupling).
+see README.md Coupling).
 
 One CI-specific trap when the shape check runs as a workflow step
 (observed in stack-orrery, 2026-11-02): a PR body edited *after* the
@@ -88,3 +88,8 @@ on a body that is actually fine. Include `edited` in the workflow's
 body edit re-runs the check against the live body; a workflow-rerun
 alone replays the original payload and would re-fail on the same stale
 snapshot.
+
+Where an app runs the cockpit ([COCKPIT.md](COCKPIT.md)), CI posts the
+computed instruments as a pull-request comment. The body stays
+agent-authored; the comment is where a claim in it can be checked against
+a computed value.

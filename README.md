@@ -33,6 +33,8 @@ These meanings are locked. Changing one is a kit change, not a local one.
 - **brief** — the unit an executor works from: a committed plan document
   ([PLAN-FORMAT.md](PLAN-FORMAT.md)) that is the single source of truth for
   the work. Chat context is not a brief.
+- **tier** — the strength-and-price class a rule or ledger records in place
+  of a model name, defined in [FACTORY.md](FACTORY.md).
 
 ## The docs
 
@@ -47,6 +49,7 @@ These meanings are locked. Changing one is a kit change, not a local one.
 - [CLAIM-LANGUAGE.md](CLAIM-LANGUAGE.md) — CHECKS / PINS / DOCUMENTS for guarantee-comments.
 - [TEST-RULES.md](TEST-RULES.md) — the testing line: no-mock, no-double-200, entry-point coverage, click-through arrival.
 - [AGENT-IDENTITY.md](AGENT-IDENTITY.md) — pointer to the machine GitHub identity runbook, now in [opencode-identity](https://github.com/awingrove/opencode-identity/blob/main/docs/agent-identity.md).
+- [COCKPIT.md](COCKPIT.md) — the cockpit check: mechanically computed instruments posted beside an agent-authored PR.
 - [FACTORY.md](FACTORY.md) — the process contract: DoD per slice, human gates, executor contract.
 - [DESIGN.md](DESIGN.md) — the design-contract pattern (tokens + component rules), format not content.
 - [examples/](examples/) — worked stubs:
