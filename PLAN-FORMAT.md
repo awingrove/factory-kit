@@ -25,7 +25,7 @@ plan — executors read both; the spec is binding on every task below.>
 
 - Syntax: `- [ ] **Step N: imperative, file-specific action**`. Steps are
   numbered, name their files, and each ends in a commit or a named verify
-  command. A step can be skipped *visibly* (left unticked with a reason);
+  command. A step can be skipped _visibly_ (left unticked with a reason);
   a paragraph of prose can be missed silently — so the tracking lives in
   steps, not prose.
 - A tick (`- [x]`) means the step's commit exists on the branch. Ticking
@@ -73,6 +73,21 @@ brief froze the module, routed truth through a store reader that filters
 hop-0 entries out, and assigned the rendered list to e2e) is the same
 Step-1 brief defect. Registered as `DL-8` in stack-orrery's defect
 register; the DL-8 row names this clause back (reciprocal pairing).
+
+## Brief preflight
+
+Before dispatch, the lead session runs `npm run preflight -- <brief>` (the
+app's `scripts/preflight-brief.mjs`): lead-side, read-only, printing PASS or
+FAIL per named cause. It resolves backticked step paths, `file::title` refs
+against `test/**` / `e2e/**`, the permitted observation surface of each
+`NAMED NEGATIVE:` clause, and the Step 1 line's preflight record. A FAIL
+**blocks dispatch** (amend the brief and re-sign), not the gate; the PASS is
+recorded in the brief's Step 1 line. Named negatives it catches before
+dispatch: R3d's hop-0 relabel negative (`js/panel/journey-log.js` frozen, no
+permitted observation surface) and R5a's false §2 premise. This is the
+mechanical form of [DESIGN-REVIEW.md](DESIGN-REVIEW.md)'s
+premise/observability dry-run; a preflight that edits the brief or reports
+PASS with an unresolved contract is itself a defect.
 
 ## Cold-resume & sub-agent dispatch contract
 

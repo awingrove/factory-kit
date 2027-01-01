@@ -30,11 +30,11 @@ file; the process itself is here.
 
 ## Model tiers
 
-| Tier | Strength | Price | When it is used |
-|---|---|---|---|
-| Worker | High | Low or free | Default for executors and leads: cold briefs, routine slices, most reviews |
-| Strong | Higher | Above Worker | When a Worker run stops at the two-attempt or second-rejection stop, a design gate on a new boundary, or a full-review chunk; the human chooses at that stop |
-| Reserved | Highest | High | Only on an explicit human decision, recorded in the brief or under "Decisions needed" |
+| Tier     | Strength | Price        | When it is used                                                                                                                                              |
+| -------- | -------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Worker   | High     | Low or free  | Default for executors and leads: cold briefs, routine slices, most reviews                                                                                   |
+| Strong   | Higher   | Above Worker | When a Worker run stops at the two-attempt or second-rejection stop, a design gate on a new boundary, or a full-review chunk; the human chooses at that stop |
+| Reserved | Highest  | High         | Only on an explicit human decision, recorded in the brief or under "Decisions needed"                                                                        |
 
 - A free variant of a Worker model is Worker. Price is read against the
   pinned Worker model: Worker is at or below its price, Strong is above it,
@@ -66,7 +66,11 @@ file; the process itself is here.
    ([DEBT-REGISTER.md](DEBT-REGISTER.md)); metrics and token/cost telemetry
    recorded ([METRICS.md](METRICS.md)) — interventions, red runs, fix
    commits, and escaped defects at their true counts, amended when a
-   post-merge fix tour shows them; plan updated.
+   post-merge fix tour shows them; plan updated. In stack-orrery the app's
+   `npm run close-slice` command performs this close-out: one ledger entry,
+   the brief's Step 3 tick, the docs-only gate, the commit and a validated
+   PR-body stub — telemetry comes from the session extractor, never invented
+   numbers.
 8. **Ship** — push the branch, open the PR, report ready with green
    checks. **The human approves and merges** — server-side rulesets reject
    agent attempts to approve, merge, delete, or force-push
@@ -124,7 +128,10 @@ under these terms:
   factory does not invent architecture, it executes it.** Judgement steps
   route through the human gates above.
 - Keep gates green. Gates are **named** (each repo lists its verify
-  command) — never reimplemented ad hoc at the call site.
+  command) — never reimplemented ad hoc at the call site. `verify:docs` is
+  an ADDITIONAL named gate for docs-only steps: format:check + lint + unit +
+  guard, no e2e (the pre-commit chain). Full `npm run verify` stays the named
+  gate for code commits and CI. Never weaken a guardrail.
 - **NEVER** weaken a guardrail, test, threshold, or manifest entry to make
   a gate pass. Red gate = stop; fix the named cause; report on the second
   rejection of the same gate.
